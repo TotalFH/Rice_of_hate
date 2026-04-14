@@ -1,0 +1,29 @@
+* {
+  font-family: JetBrainsMono Nerd Font;
+  font-size: 14px;
+}
+
+window {
+  border-radius: 16px;
+  border: 2px solid #89b4fa;
+  background-color: #1e1e2e;
+}
+
+#input {
+  margin: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #313244;
+  color: #cdd6f4;
+}
+
+#entry {
+  padding: 8px;
+  border-radius: 8px;
+}
+
+#entry:selected {
+  background-color: #45475a;
+  color: #f5e0dc;
+}
+
