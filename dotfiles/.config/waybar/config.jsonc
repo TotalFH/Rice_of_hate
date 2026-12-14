@@ -70,8 +70,8 @@
     "network#vpn": {
 	"interval": 2,
         "interface": "sbtun",
-        "format": "🔒VPN",
-        "format-disconnected": "🔓VPN",
+        "format": "󰦝 VPN",
+        "format-disconnected": "󰦞 VPN",
         "tooltip-format": "VPN: {ifname} {ipaddr}",
         "tooltip-format-disconnected": "VPN выключен (клик — включить)",
         "on-click": "/home/blxndxdas/documents/scripts/vpn-toggle.sh",
@@ -90,8 +90,9 @@
 
      "temperature": {
        "interval": 1,
-       "critical-threshold": 80,
+       "critical-threshold": 85,
        "format": "   {temperatureC}°C ",
+       "format-critical": "   {temperatureC}°C ",
        "format-icons": [""],
        "on-click": "mcontrolcenter"
     },
@@ -169,7 +170,14 @@
 
     "tray": {
       "icon-size": 17,
-      "spacing": 3
+      "spacing": 6,
+      "icons": {
+        "flameshot": "/home/blxndxdas/.config/waybar/icons/flameshot.svg",
+        "mcontrolcenter": "/home/blxndxdas/.config/waybar/icons/mcontrolcenter.svg",
+        "TelegramDesktop": "/home/blxndxdas/.config/waybar/icons/telegram.svg",
+        "org.telegram.desktop": "/home/blxndxdas/.config/waybar/icons/telegram.svg",
+        "telegram-desktop": "/home/blxndxdas/.config/waybar/icons/telegram.svg"
+      }
     },
 
     "custom/power": {

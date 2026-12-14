@@ -1,101 +1,184 @@
+/* ─────────────────────────────────────────────
+   SIN CITY / adidas archive
+   палитра со стены adidaswall.png
+   бэкап старой темы: ~/.config/waybar/backup-gruvbox/
+   ───────────────────────────────────────────── */
+
+@define-color ink      #090607;  /* почти чёрный */
+@define-color ink2     #140c0d;  /* приподнятый чёрный */
+@define-color blood    #a21618;  /* тёмно-красный */
+@define-color red      #d32317;  /* основной красный */
+@define-color salmon   #ea6557;  /* предупреждения */
+@define-color bone     #fbfafa;  /* белый */
+@define-color ash      #a59ea1;  /* серый */
+
 * {
   border: none;
   border-radius: 0px;
+  /* Oswald — сжатый постерный гротеск (кириллица),
+     Nerd Font — фолбэк для иконок */
   font-family: "JetBrainsMono Nerd Font";
-  font-weight: bold;
+  font-weight: 500;
   font-size: 16px;
+  letter-spacing: 1px;
   min-height: 0;
-  color: #ebdbb2;
+  color: @bone;
   margin: 0;
   padding: 0;
 }
 
 window#waybar {
-  background: #1d2021;
+  background: @ink;
+  border-bottom: 2px solid @blood;
 }
 
-/* Workspace Buttons */
-#workspaces button label{
-  padding: 0 20px;
+tooltip {
+  background: @ink;
+  border: 1px solid @red;
+}
+tooltip label {
+  color: @bone;
+  font-family: "JetBrainsMono Nerd Font";
+  letter-spacing: 0;
 }
 
-#workspaces button.active label {
-  color: #1d2021;
+/* ── Воркспейсы ─────────────────────────────── */
+#workspaces button {
+  background: transparent;
+  border-bottom: 3px solid transparent;
+}
+
+#workspaces button label {
+  padding: 0 18px;
+  color: @ash;
+  font-family: "JetBrainsMono Nerd Font";
 }
 
 #workspaces button:hover {
-  background: #3c3836;
+  background: @ink2;
+  border-bottom: 3px solid @blood;
 }
 
 #workspaces button.active {
-  background: #FF5454;
+  background: @red;
+  border-bottom: 3px solid @bone;
 }
 
-#clock, #battery, #pulseaudio, #tray, #language, #weather {
-  padding: 0 20px;
+#workspaces button.active label {
+  color: @ink;
 }
 
-#language {
-  color: #d79921;
-  border-bottom: 5px solid #1d2021;
+#workspaces button.urgent {
+  background: @blood;
 }
 
-#network {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
+/* ── Модули ─────────────────────────────────── */
+#language, #network, #temperature, #cpu, #memory,
+#pulseaudio, #battery, #bluetooth, #tray, #custom-weather {
+  padding: 0 14px;
+  color: @bone;
+  border-bottom: 3px solid transparent;
 }
 
-#temperature {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
+#language { color: @ash; }
 
-#cpu {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
+#network.disconnected { color: @ash; }
 
-#memory {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
+/* VPN: горит красным, когда включён */
+#network.vpn {
+  color: @red;
+  border-bottom: 3px solid @red;
 }
-
-#custom-weather {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
-
-#pulseaudio {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
-
-#pulseaudio.muted {
-  padding: 0 20px;
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
-
-#battery {
-  color: #7BBD9C;
-  border-bottom: 5px solid #1d2021;
-}
-
-#bluetooth {
-  color: #75B3D9;
-  border-bottom: 5px solid #1d2021;
-}
-
-#clock {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
-
-#tray {
-  color: #ebdbb2;
-  border-bottom: 5px solid #1d2021;
-}
-
 #network.vpn.disconnected {
+  color: @ash;
+  border-bottom: 3px solid transparent;
   opacity: 0.35;
 }
+
+/* > 85°C: красный термометр */
+#temperature.critical {
+  color: @red;
+  border-bottom: 3px solid @red;
+}
+
+#pulseaudio.muted { color: @ash; }
+
+#battery.charging { color: @bone; border-bottom: 3px solid @bone; }
+#battery.warning:not(.charging) { color: @salmon; }
+#battery.critical:not(.charging) {
+  color: @bone;
+  background: @blood;
+}
+
+#bluetooth { color: @ash; }
+#bluetooth.connected { color: @bone; }
+
+/* ── Часы: красный блок, готический шрифт для цифр ── */
+#clock {
+  padding: 0 18px;
+  background: @red;
+  color: @ink;
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+#tray { padding: 0 12px; }
+
+#custom-power {
+  padding: 0 14px;
+  color: @bone;
+  background: @ink;
+}
+#custom-power:hover {
+  color: @ink;
+  background: @bone;
+}
+
+/* ── Контекстное меню трея (ПКМ) ───────────── */
+menu {
+  background: #1f1a1b;
+  border: 1px solid @blood;
+  padding: 4px 0;
+}
+menu menuitem {
+  padding: 5px 16px;
+  color: @bone;
+  background: transparent;
+}
+menu menuitem label { color: @bone; }
+menu menuitem:hover {
+  background: @red;
+}
+menu menuitem:hover label { color: @bone; }
+menu menuitem:disabled label { color: #6b5f61; }
+menu separator {
+  background: #3a3132;
+  min-height: 1px;
+  margin: 4px 8px;
+}
+menu menuitem arrow { color: @ash; }
+menu menuitem:hover arrow { color: @bone; }
+menu check, menu radio {
+  border: 1px solid @ash;
+  background: transparent;
+}
+menu check:checked, menu radio:checked {
+  background: @red;
+  border-color: @red;
+}
+
+/* ── Первый воркспейс: трилистник adidas вместо значка Artix ── */
+#workspaces button:first-child {
+  background-image: url("/home/blxndxdas/.config/waybar/icons/trefoil.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto 22px;
+}
+#workspaces button:first-child label { color: transparent; }
+#workspaces button:first-child.active {
+  background-color: @red;
+  background-image: url("/home/blxndxdas/.config/waybar/icons/trefoil-active.png");
+}
+#workspaces button:first-child:hover:not(.active) { background-color: @ink2; }

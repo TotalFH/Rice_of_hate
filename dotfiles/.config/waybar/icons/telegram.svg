@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- бумажный самолётик: белый, с красной складкой -->
+  <path d="M4 30 L58 8 L48 56 L30 44 Z" fill="#fbfafa"/>
+  <path d="M30 44 L58 8 L24 38 L26 54 Z" fill="#d32317"/>
+  <path d="M26 54 L30 44 L36 48 Z" fill="#a21618"/>
+</svg>

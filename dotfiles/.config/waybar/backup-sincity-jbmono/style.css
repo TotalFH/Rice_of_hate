@@ -1,0 +1,136 @@
+/* ─────────────────────────────────────────────
+   SIN CITY / adidas archive
+   палитра со стены adidaswall.png
+   бэкап старой темы: ~/.config/waybar/backup-gruvbox/
+   ───────────────────────────────────────────── */
+
+@define-color ink      #090607;  /* почти чёрный */
+@define-color ink2     #140c0d;  /* приподнятый чёрный */
+@define-color blood    #a21618;  /* тёмно-красный */
+@define-color red      #d32317;  /* основной красный */
+@define-color salmon   #ea6557;  /* предупреждения */
+@define-color bone     #fbfafa;  /* белый */
+@define-color ash      #a59ea1;  /* серый */
+
+* {
+  border: none;
+  border-radius: 0px;
+  /* Oswald — сжатый постерный гротеск (кириллица),
+     Nerd Font — фолбэк для иконок */
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 1px;
+  min-height: 0;
+  color: @bone;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: @ink;
+  border-bottom: 2px solid @blood;
+}
+
+tooltip {
+  background: @ink;
+  border: 1px solid @red;
+}
+tooltip label {
+  color: @bone;
+  font-family: "JetBrainsMono Nerd Font";
+  letter-spacing: 0;
+}
+
+/* ── Воркспейсы ─────────────────────────────── */
+#workspaces button {
+  background: transparent;
+  border-bottom: 3px solid transparent;
+}
+
+#workspaces button label {
+  padding: 0 18px;
+  color: @ash;
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+#workspaces button:hover {
+  background: @ink2;
+  border-bottom: 3px solid @blood;
+}
+
+#workspaces button.active {
+  background: @red;
+  border-bottom: 3px solid @bone;
+}
+
+#workspaces button.active label {
+  color: @ink;
+}
+
+#workspaces button.urgent {
+  background: @blood;
+}
+
+/* ── Модули ─────────────────────────────────── */
+#language, #network, #temperature, #cpu, #memory,
+#pulseaudio, #battery, #bluetooth, #tray, #custom-weather {
+  padding: 0 14px;
+  color: @bone;
+  border-bottom: 3px solid transparent;
+}
+
+#language { color: @ash; }
+
+#network.disconnected { color: @ash; }
+
+/* VPN: горит красным, когда включён */
+#network.vpn {
+  color: @red;
+  border-bottom: 3px solid @red;
+}
+#network.vpn.disconnected {
+  color: @ash;
+  border-bottom: 3px solid transparent;
+  opacity: 0.35;
+}
+
+#temperature.critical {
+  color: @ink;
+  background: @red;
+}
+
+#pulseaudio.muted { color: @ash; }
+
+#battery.charging { color: @bone; border-bottom: 3px solid @bone; }
+#battery.warning:not(.charging) { color: @salmon; }
+#battery.critical:not(.charging) {
+  color: @bone;
+  background: @blood;
+}
+
+#bluetooth { color: @ash; }
+#bluetooth.connected { color: @bone; }
+
+/* ── Часы: красный блок, готический шрифт для цифр ── */
+#clock {
+  padding: 0 18px;
+  background: @red;
+  color: @ink;
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+#tray { padding: 0 12px; }
+
+#custom-power {
+  padding: 0 14px;
+  color: @bone;
+  background: @ink;
+}
+#custom-power:hover {
+  color: @ink;
+  background: @bone;
+}
