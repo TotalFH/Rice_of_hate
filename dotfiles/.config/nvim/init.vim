@@ -96,9 +96,13 @@ Plug 'tpope/vim-fugitive'
 Plug 'lewis6991/gitsigns.nvim'
 Plug 'kdheepak/lazygit.nvim'
 
+" Autopairs
+Plug 'windwp/nvim-autopairs'
+Plug 'kylechui/nvim-surround'   
+
 call plug#end()
 
-colorscheme gruvbox
+colorscheme atom
 
 lua require('settings')
 lua require('keymaps')

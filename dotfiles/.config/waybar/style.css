@@ -95,3 +95,7 @@ window#waybar {
   color: #ebdbb2;
   border-bottom: 5px solid #1d2021;
 }
+
+#network.vpn.disconnected {
+  opacity: 0.35;
+}

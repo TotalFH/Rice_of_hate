@@ -6,16 +6,18 @@
     "layer": "top",
 
     "modules-left": [
-      "hyprland/workspaces"
+      "niri/workspaces"
     ],
 
     "modules-right": [
-      "hyprland/language",
-      "network",
+      "niri/language",
+      "network#wifi",
+      "network#eth",
+      "network#vpn",
       "temperature",
       "cpu",
       "memory",
-      "custom/weather",
+//      "custom/weather",
       "pulseaudio",
       "battery",
       "bluetooth",
@@ -24,10 +26,10 @@
       "custom/power"
     ],
 
-    "hyprland/workspaces": {
+    "niri/workspaces": {
       "format": "{icon}",
       "format-icons": {
-        "1": "",
+        "1": "",
         "2": "",
         "3": "",
         "4": "",
@@ -45,22 +47,46 @@
       "special-visible-only": true
     },
 
-    "hyprland/language": {
+    "niri/language": {
       "format-en": "🇺🇸",
       "format-ru": "🇷🇺",
       "min-length": 5
     },
 
-    "network": {
-       "interval": 5,
-       "format-wifi": "  {signalStrength}%",
-       "format-ethernet": "Connected  ",
-       "tooltip-format": "{ifname} via {gwaddr}  ",
-       "format-linked": "{ifname} (No IP)  ",
-       "format-disconnected": "Disconnected ⚠ ",
-       "format-alt": "{ifname}: {ipaddr}/{cidr}",
-       "on-click-right": "nm-connection-editor"
+    "network#wifi": {
+	"interval": 2,
+        "interface": "wlan0",
+        "format-wifi": "  {signalStrength}% ",
+        "format-disconnected": "",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
     },
+    "network#eth": {
+	"interval": 2,
+        "interface": "eth0",
+        "format-ethernet": "󰈀 Ethernet",
+        "format-disconnected": "",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    },
+    "network#vpn": {
+	"interval": 2,
+        "interface": "sbtun",
+        "format": "🔒VPN",
+        "format-disconnected": "🔓VPN",
+        "tooltip-format": "VPN: {ifname} {ipaddr}",
+        "tooltip-format-disconnected": "VPN выключен (клик — включить)",
+        "on-click": "/home/blxndxdas/documents/scripts/vpn-toggle.sh",
+    },
+
+//    "network": {
+//       "interval": 5,
+//       "format-wifi": "  {signalStrength}%",
+//       "format-ethernet": "Connected  ",
+//       "tooltip-format": "{ifname} via {gwaddr}  ",
+//       "format-linked": "{ifname} (No IP)  ",
+//       "format-disconnected": "Disconnected ⚠ ",
+//       "format-alt": "{ifname}: {ipaddr}/{cidr}",
+//       "on-click-right": "nm-connection-editor"
+//    },
 
      "temperature": {
        "interval": 1,
@@ -149,13 +175,6 @@
     "custom/power": {
       "format": " ⏻ ",
       "on-click": "wlogout --protocol layer-shell",
-      "menu": "on-click-right",
-      "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-      "menu-actions": {
-          "shutdown": "systemctl poweroff",
-          "reboot": "reboot",
-          "logout": "hyprctl dispatch exit"
-          }
      }
 
   }

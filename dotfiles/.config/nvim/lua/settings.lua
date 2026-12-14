@@ -157,6 +157,24 @@ require('gitsigns').setup()
 -- Nvim-tree
 require("nvim-tree").setup()
 
+-- Autopairs
+require('nvim-autopairs').setup({
+  check_ts = false,          
+  disable_filetype = { 'TelescopePrompt', 'vim' },
+  fast_wrap = {
+    map = '<M-e>',           -- Alt+e — быстрая обёртка текста справа от курсора
+    chars = { '{', '[', '(', '"', "'" },
+    pattern = [=[[%'%"%>%]%)%}%,]]=],
+    end_key = '$',
+    keys = 'qwertyuiopzxcvbnmasdfghjkl',
+    check_comma = true,
+    highlight = 'Search',
+    highlight_grey = 'Comment',
+  },
+})
+
+-- nvim-surround с настройками по умолчанию
+require('nvim-surround').setup({})
 -- DBUI
 vim.g.db_ui_save_location = '~/.cache/db_ui'
 vim.g.db_ui_use_nerd_fonts = 1

@@ -112,15 +112,35 @@ source $ZSH/oh-my-zsh.sh
 
 export PATH="$HOME/documents/scripts:$PATH"
 
+#if test -z "${XDG_RUNTIME_DIR}"; then
+#	export XDG_RUNTIME_DIR="/tmp/runtime-${UID}"
+#	if ! test -d "${XDG_RUNTIME_DIR}"; then
+#		mkdir -m 700 "${XDG_RUNTIME_DIR}"
+#	fi
+#fi
+
+#if test -z "$
+#{DBUS_SESSION_BUS_ADDRESS}" && type 
+#dbus-launch >/dev/null 2>&1; then
+#    eval "$(dbus-launch --sh-syntax --exit-with-session)"
+#fi
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
 export LANG=ru_RU.UTF-8
 export LC_ALL=ru_RU.UTF-8
 export PATH=$HOME/.local/bin:$PATH
 export EDITOR=vim
 export VISUAL=vim
+export QT_QPA_PLATFORMTHEME=qt6ct
 
 alias n="nvim"
 alias z="zed"
-alias zapret="~/gitprograms/zapret-discord-youtube-linux/main_script.sh"
+alias zapret="/home/blxndxdas/gitprogramms/zapret-discord-youtube-linux/service.sh"
 alias diskd="sudo mount /dev/disk/by-label/Локальный\\x20диск\\x20Е /mnt/diskd"
+
+if [ -x "$(command -v exa)" ]; then
+    alias ls="exa"
+    alias la="exa --long --all --group"
+fi

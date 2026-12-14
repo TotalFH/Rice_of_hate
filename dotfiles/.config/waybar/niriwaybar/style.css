@@ -1,0 +1,97 @@
+* {
+  border: none;
+  border-radius: 0px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 16px;
+  min-height: 0;
+  color: #ebdbb2;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: #1d2021;
+}
+
+/* Workspace Buttons */
+#workspaces button label{
+  padding: 0 20px;
+}
+
+#workspaces button.active label {
+  color: #1d2021;
+}
+
+#workspaces button:hover {
+  background: #3c3836;
+}
+
+#workspaces button.active {
+  background: #FF5454;
+}
+
+#clock, #battery, #pulseaudio, #tray, #language, #weather {
+  padding: 0 20px;
+}
+
+#language {
+  color: #d79921;
+  border-bottom: 5px solid #1d2021;
+}
+
+#network {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#temperature {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#cpu {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#memory {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#custom-weather {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#pulseaudio {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#pulseaudio.muted {
+  padding: 0 20px;
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#battery {
+  color: #7BBD9C;
+  border-bottom: 5px solid #1d2021;
+}
+
+#bluetooth {
+  color: #75B3D9;
+  border-bottom: 5px solid #1d2021;
+}
+
+#clock {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}
+
+#tray {
+  color: #ebdbb2;
+  border-bottom: 5px solid #1d2021;
+}

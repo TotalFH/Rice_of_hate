@@ -1,0 +1,162 @@
+
+[
+  {
+    "height": 34,
+    "position": "top",
+    "layer": "top",
+
+    "modules-left": [
+      "niri/workspaces"
+    ],
+
+    "modules-right": [
+      "niri/language",
+      "network",
+      "temperature",
+      "cpu",
+      "memory",
+//      "custom/weather",
+      "pulseaudio",
+      "battery",
+      "bluetooth",
+      "clock",
+//      "tray",
+      "custom/power"
+    ],
+
+    "niri/workspaces": {
+      "format": "{icon}",
+      "format-icons": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": "",
+        "magic": "🧛🏻"
+      },
+      "persistent-workspaces": {
+        "*": 9
+      },
+      "show-special": true,
+      "special-visible-only": true
+    },
+
+    "niri/language": {
+      "format-en": "🇺🇸",
+      "format-ru": "🇷🇺",
+      "min-length": 5
+    },
+
+    "network": {
+       "interval": 5,
+       "format-wifi": "  {signalStrength}%",
+       "format-ethernet": "Connected  ",
+       "tooltip-format": "{ifname} via {gwaddr}  ",
+       "format-linked": "{ifname} (No IP)  ",
+       "format-disconnected": "Disconnected ⚠ ",
+       "format-alt": "{ifname}: {ipaddr}/{cidr}",
+       "on-click-right": "nm-connection-editor"
+    },
+
+     "temperature": {
+       "interval": 1,
+       "critical-threshold": 80,
+       "format": "   {temperatureC}°C ",
+       "format-icons": [""],
+       "on-click": "mcontrolcenter"
+    },
+
+     "cpu": {
+        "interval": 1,
+        "format": " 󰍛 {icon}{usage}% ",
+        "tooltip": true
+     },
+     "memory": {
+        "interval": 1,
+        "format": " 󰆼 {}%  "
+     },
+
+    "custom/weather": {
+       "class": "weather",
+       "exec": "curl -s 'wttr.in/Saint-Petersburg?format=%c%t'",
+       "format": " {} ",
+       "interval": 300
+     },
+
+    "pulseaudio": {
+      "format":"{icon}  {volume}%",
+      "format-bluetooth": "{icon} {volume}% ",
+      "format-icons": {
+	"default": ["", "", ""],
+        "car": "",
+        "handsfree": "",
+        "headphones": "",
+        "headset": "",
+        "phone": "",
+        "portable": ""
+      },
+      "format-muted": "",
+      "on-click": "pavucontrol",
+      "on-click-right": "alacritty -e alsamixer"
+    },
+
+    "battery": {
+      "interval": 1,
+      "format": "{icon}  {capacity}%",
+      "format-alt": "{time} {icon}",
+      "format-charging": " {capacity}%",
+      "format-icons": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "states": {
+        "critical": 1,
+        "warning": 30
+      }
+    },
+
+    "bluetooth": {
+       "format": "  ",
+       "format-off": "  ",
+       "format-on": "  ",
+       "format-connected": "  {device_alias} ",
+       "format-connected-battery": "  {device_alias} {device_battery_percentage}%",
+       "tooltip": true,
+       "tooltip-format": "Controller: {controller_alias}\nAddress: {controller_address}\nStatus: {status}",
+       "tooltip-format-connected": "Controller: {controller_alias}\nAddress: {controller_address}\nConnected: {device_alias} ({device_address})\nBattery: {device_battery_percentage}%",
+       "on-click": "blueman-manager",
+    },
+
+    "clock": {
+      "interval": 1,
+      "format": "{:%H:%M:%S}",
+      "format-alt": "{:%A, %B %d %Y}",
+      "tooltip-format": "<big><tt><small>{calendar}</small></tt></big>"
+    },
+
+    "tray": {
+      "icon-size": 17,
+      "spacing": 3
+    },
+
+    "custom/power": {
+      "format": " ⏻ ",
+      "on-click": "wlogout --protocol layer-shell",
+      "menu": "on-click-right",
+      "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+      "menu-actions": {
+          "shutdown": "systemctl poweroff",
+          "reboot": "reboot",
+          "logout": "hyprctl dispatch exit"
+          }
+     }
+
+  }
+]
