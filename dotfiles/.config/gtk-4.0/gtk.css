@@ -1,1 +1,137 @@
 @import 'colors.css';
+
+/* ── SIN CITY для libadwaita (nautilus и др. GTK4) ──
+   бэкап: gtk.css.pre-sincity */
+
+@define-color accent_color          #ea6557;
+@define-color accent_bg_color       #a21618;
+@define-color accent_fg_color       #fbfafa;
+@define-color destructive_bg_color  #d32317;
+@define-color destructive_fg_color  #fbfafa;
+@define-color destructive_color     #ea6557;
+
+@define-color window_bg_color       #1f1a1b;
+@define-color window_fg_color       #ebe6e7;
+@define-color view_bg_color         #1b1617;
+@define-color view_fg_color         #ebe6e7;
+@define-color headerbar_bg_color    #252021;
+@define-color headerbar_fg_color    #fbfafa;
+@define-color headerbar_backdrop_color #1f1a1b;
+@define-color sidebar_bg_color      #252021;
+@define-color sidebar_fg_color      #ebe6e7;
+@define-color sidebar_backdrop_color #221d1e;
+@define-color secondary_sidebar_bg_color #221d1e;
+@define-color card_bg_color         #2b2425;
+@define-color card_fg_color         #ebe6e7;
+@define-color popover_bg_color      #2b2425;
+@define-color popover_fg_color      #ebe6e7;
+@define-color dialog_bg_color       #252021;
+@define-color dialog_fg_color       #ebe6e7;
+@define-color thumbnail_bg_color    #2b2425;
+
+:root {
+  --accent-color: #ea6557;
+  --accent-bg-color: #a21618;
+  --accent-fg-color: #fbfafa;
+  --destructive-bg-color: #d32317;
+  --destructive-color: #ea6557;
+  --window-bg-color: #1f1a1b;
+  --window-fg-color: #ebe6e7;
+  --view-bg-color: #1b1617;
+  --view-fg-color: #ebe6e7;
+  --headerbar-bg-color: #252021;
+  --headerbar-fg-color: #fbfafa;
+  --headerbar-backdrop-color: #1f1a1b;
+  --sidebar-bg-color: #252021;
+  --sidebar-fg-color: #ebe6e7;
+  --sidebar-backdrop-color: #221d1e;
+  --secondary-sidebar-bg-color: #221d1e;
+  --card-bg-color: #2b2425;
+  --card-fg-color: #ebe6e7;
+  --popover-bg-color: #2b2425;
+  --popover-fg-color: #ebe6e7;
+  --dialog-bg-color: #252021;
+  --dialog-fg-color: #ebe6e7;
+  --thumbnail-bg-color: #2b2425;
+}
+
+/* ── Обычные GTK4-приложения без libadwaita (pavucontrol и др.) ──
+   встроенная тема Adwaita держит синий хардкодом, перекрываем явно */
+
+window, window.background, .background { background-color: #1f1a1b; color: #ebe6e7; }
+headerbar { background: #252021; color: #fbfafa; box-shadow: inset 0 -1px #3a3132; }
+separator { background-color: #3a3132; }
+link, link:link { color: #ea6557; }
+link:visited { color: #c5504a; }
+
+list, listview, columnview, .view, textview text, treeview, gridview, .navigation-sidebar {
+  background-color: #1b1617; color: #ebe6e7;
+}
+
+button, dropdown > button, combobox > box > button, menubutton > button, spinbutton > button {
+  background-color: #2b2425; color: #ebe6e7; border-color: #3a3132; box-shadow: none;
+}
+button:hover, dropdown > button:hover, menubutton > button:hover { background-color: #352d2e; }
+button:active, button:checked { background-color: #3f3536; }
+button.flat, button.image-button.flat { background-color: transparent; }
+button.flat:hover { background-color: #352d2e; }
+button.suggested-action { background-color: #a21618; color: #fbfafa; }
+button.suggested-action:hover { background-color: #b81c18; }
+button.destructive-action { background-color: #d32317; color: #fbfafa; }
+
+entry, spinbutton, searchbar > revealer > box entry, text {
+  background-color: #2b2425; color: #ebe6e7; border-color: #3a3132;
+}
+entry:focus-within, spinbutton:focus-within { outline-color: rgba(211,35,23,0.6); }
+*:focus-visible { outline-color: rgba(211,35,23,0.6); }
+
+selection, text selection, *:selected, row:selected, listview > row:selected, treeview:selected {
+  background-color: rgba(162,22,24,0.65); color: #fbfafa;
+}
+
+/* вкладки */
+notebook > header { background-color: #252021; border-color: #3a3132; }
+notebook > header > tabs > tab { color: #a59ea1; }
+notebook > header > tabs > tab:hover { color: #ebe6e7; box-shadow: inset 0 -3px #4a3e40; }
+notebook > header > tabs > tab:checked { color: #fbfafa; box-shadow: inset 0 -3px #a21618; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px #a21618; }
+notebook > stack:not(:only-child) { background-color: #1f1a1b; }
+stackswitcher > button:checked { background-color: #a21618; color: #fbfafa; }
+
+/* ползунки, прогресс, индикаторы уровня */
+scale > trough { background-color: #3a3132; }
+scale > trough > highlight { background-color: #a21618; border-color: #a21618; }
+scale > trough > slider {
+  background-color: #ebe6e7;
+  background-image: none;
+  border: 2px solid #a21618;
+  border-radius: 9999px;
+  box-shadow: none;
+  outline: none;
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: -7px;
+  background-clip: padding-box;
+}
+scale > trough > slider:hover { background-color: #fbfafa; border-color: #d32317; }
+scale > trough > slider:active { background-color: #d32317; border-color: #d32317; }
+progressbar > trough { background-color: #3a3132; }
+progressbar > trough > progress { background-color: #d32317; }
+levelbar > trough > block.filled { background-color: #a21618; }
+levelbar > trough > block.empty { background-color: #3a3132; }
+
+/* чекбоксы, радио, переключатели */
+check:checked, radio:checked, check:indeterminate {
+  background-color: #a21618; color: #fbfafa; border-color: #a21618;
+}
+switch { background-color: #3a3132; }
+switch:checked { background-color: #a21618; }
+switch > slider { background-color: #ebe6e7; }
+
+/* попапы и меню */
+popover > contents, popover > arrow, popover.menu > contents {
+  background-color: #2b2425; color: #ebe6e7; border-color: #3a3132;
+}
+popover modelbutton:hover, popover row:hover { background-color: #352d2e; }
+tooltip, tooltip.background { background-color: #252021; color: #ebe6e7; border: 1px solid #a21618; }

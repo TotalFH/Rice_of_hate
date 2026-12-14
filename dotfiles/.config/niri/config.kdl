@@ -82,13 +82,15 @@ layout {
   focus-ring {
     off
     width 5
-    active-gradient from="#ec0000" to="#d200a9" angle=135
+    active-gradient from="#d32317" to="#a21618" angle=135
   }
 
   border {
     width 1.5
-    active-gradient from="#ec0000" to="#d200a9" angle=135
-    urgent-color "#e7666a"
+    // SIN CITY: красный -> кровавый, неактивные почти чёрные
+    active-gradient from="#d32317" to="#a21618" angle=135
+    inactive-color "#2a1d1f"
+    urgent-color "#ea6557"
   }
 
 
