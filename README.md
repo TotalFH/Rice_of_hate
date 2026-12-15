@@ -53,10 +53,10 @@ mkdir -p ~/images && cp -a ../images/adidas ~/images/
 gtk-update-icon-cache -f -t ~/.icons/SinCity
 ```
 
-Configs use absolute paths under `/home/blxndxdas/` (waybar icons, VPN scripts). On another user account, fix them:
+Configs use absolute paths under `/home/blxndxdas/` (waybar icons, wlogout icons, VPN scripts). GTK CSS expands neither `~` nor `$HOME`, hence the hardcoding. On another user account, fix them:
 
 ```sh
-grep -rl '/home/blxndxdas' ~/.config/waybar ~/.config/niri | xargs sed -i "s|/home/blxndxdas|$HOME|g"
+grep -rl '/home/blxndxdas' ~/.config/waybar ~/.config/wlogout ~/.config/niri | xargs sed -i "s|/home/blxndxdas|$HOME|g"
 ```
 
 ### Steps that are not in the repo files

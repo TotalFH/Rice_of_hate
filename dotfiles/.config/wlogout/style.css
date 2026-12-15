@@ -38,9 +38,10 @@ button:focus, button:active, button:hover {
     background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
 }
 
+/* Красный трилистник adidas вместо штатной иконки выключения.
+   Фон и размер наследуются от общего правила button. */
 #shutdown {
-    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
-/*    background-size: 50%;*/
+    background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil.png");
 }
 
 #reboot {
