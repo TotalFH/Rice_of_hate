@@ -1,0 +1,119 @@
+# yazi — Sin City (цвета подставляет theme-switch)
+
+[mgr]
+cwd            = { fg = "#d32317", bold = true }
+find_keyword   = { fg = "#fbfafa", bg = "#a21618", bold = true }
+find_position  = { fg = "#ea6557", bold = true, italic = true }
+symlink_target = { fg = "#a59ea1", italic = true }
+marker_copied   = { fg = "#fbfafa", bg = "#fbfafa" }
+marker_cut      = { fg = "#d32317", bg = "#d32317" }
+marker_marked   = { fg = "#ea6557", bg = "#ea6557" }
+marker_selected = { fg = "#e0453a", bg = "#e0453a" }
+marker_symbol   = "▌"
+count_copied   = { fg = "#090607", bg = "#fbfafa", bold = true }
+count_cut      = { fg = "#fbfafa", bg = "#d32317", bold = true }
+count_selected = { fg = "#fbfafa", bg = "#a21618", bold = true }
+border_symbol  = "│"
+border_style   = { fg = "#2a1d1f" }
+
+[indicator]
+parent  = { fg = "#fbfafa", bg = "#2b2425" }
+current = { fg = "#fbfafa", bg = "#5a0c0e", bold = true }
+preview = { fg = "#fbfafa", bg = "#1f1a1b" }
+padding = { open = "▐", close = "▌" }
+
+[tabs]
+active    = { fg = "#fbfafa", bg = "#a21618", bold = true }
+inactive  = { fg = "#a59ea1", bg = "#1f1a1b" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#fbfafa", bg = "#a21618", bold = true }
+normal_alt  = { fg = "#e8e4e5", bg = "#252021" }
+select_main = { fg = "#090607", bg = "#ea6557", bold = true }
+select_alt  = { fg = "#ea6557", bg = "#252021" }
+unset_main  = { fg = "#090607", bg = "#a59ea1", bold = true }
+unset_alt   = { fg = "#a59ea1", bg = "#252021" }
+
+[status]
+overall    = { fg = "#e8e4e5", bg = "#140c0d" }
+sep_left   = { open = "", close = "" }
+sep_right  = { open = "", close = "" }
+perm_sep   = { fg = "#4a3f41" }
+perm_type  = { fg = "#d32317" }
+perm_read  = { fg = "#fbfafa" }
+perm_write = { fg = "#ea6557" }
+perm_exec  = { fg = "#e0453a" }
+progress_label  = { fg = "#fbfafa", bold = true }
+progress_normal = { fg = "#d32317", bg = "#1f1a1b" }
+progress_error  = { fg = "#fbfafa", bg = "#7e1113" }
+
+[which]
+border          = { fg = "#a21618" }
+mask            = { bg = "#090607" }
+cand            = { fg = "#d32317", bold = true }
+rest            = { fg = "#6e6567" }
+desc            = { fg = "#e8e4e5" }
+separator       = "  "
+separator_style = { fg = "#4a3f41" }
+
+[confirm]
+border  = { fg = "#a21618" }
+title   = { fg = "#d32317", bold = true }
+btn_yes = { fg = "#fbfafa", bg = "#a21618", bold = true }
+btn_no  = { fg = "#a59ea1" }
+
+[spot]
+border   = { fg = "#a21618" }
+title    = { fg = "#d32317", bold = true }
+tbl_col  = { fg = "#d32317" }
+tbl_cell = { fg = "#fbfafa", bg = "#5a0c0e" }
+
+[notify]
+title_info  = { fg = "#fbfafa" }
+title_warn  = { fg = "#ea6557" }
+title_error = { fg = "#d32317", bold = true }
+
+[pick]
+border   = { fg = "#a21618" }
+active   = { fg = "#fbfafa", bg = "#5a0c0e", bold = true }
+inactive = { fg = "#a59ea1" }
+
+[input]
+border   = { fg = "#a21618" }
+title    = { fg = "#d32317", bold = true }
+value    = { fg = "#fbfafa" }
+selected = { fg = "#fbfafa", bg = "#5a0c0e" }
+
+[cmp]
+border   = { fg = "#a21618" }
+active   = { fg = "#fbfafa", bg = "#5a0c0e", bold = true }
+inactive = { fg = "#a59ea1" }
+
+[tasks]
+border  = { fg = "#a21618" }
+title   = { fg = "#d32317", bold = true }
+hovered = { fg = "#fbfafa", bg = "#5a0c0e", bold = true }
+
+[help]
+border  = { fg = "#a21618" }
+chord   = { fg = "#d32317", bold = true }
+action  = { fg = "#e8e4e5" }
+hovered = { fg = "#fbfafa", bg = "#5a0c0e", bold = true }
+
+[filetype]
+rules = [
+	{ mime = "**/image/*",          fg = "#ea6557" },
+	{ mime = "**/{audio,video}/*",  fg = "#e0453a" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#a21618", bold = true },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#fbfafa", underline = true },
+	{ mime = "vfs/{absent,stale}",  fg = "#4a3f41" },
+	{ url = "*", is = "orphan", fg = "#fbfafa", bg = "#7e1113" },
+	{ url = "*", is = "exec",   fg = "#fbfafa", bold = true },
+	{ url = "*", is = "dummy",  fg = "#fbfafa", bg = "#7e1113" },
+	{ url = ".*",  fg = "#6e6567" },
+	{ url = ".*/", fg = "#a21618" },
+	{ url = "*/",  fg = "#d32317", bold = true },
+	{ url = "*",   fg = "#e8e4e5" },
+]

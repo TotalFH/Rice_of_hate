@@ -1,0 +1,119 @@
+# yazi — Sin City (цвета подставляет theme-switch)
+
+[mgr]
+cwd            = { fg = "#{{ACCENT}}", bold = true }
+find_keyword   = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DARK}}", bold = true }
+find_position  = { fg = "#{{ACCENT_LIGHT}}", bold = true, italic = true }
+symlink_target = { fg = "#{{MUTED}}", italic = true }
+marker_copied   = { fg = "#{{FG_BRIGHT}}", bg = "#{{FG_BRIGHT}}" }
+marker_cut      = { fg = "#{{ACCENT}}", bg = "#{{ACCENT}}" }
+marker_marked   = { fg = "#{{ACCENT_LIGHT}}", bg = "#{{ACCENT_LIGHT}}" }
+marker_selected = { fg = "#{{ACCENT_MID}}", bg = "#{{ACCENT_MID}}" }
+marker_symbol   = "▌"
+count_copied   = { fg = "#{{INK}}", bg = "#{{FG_BRIGHT}}", bold = true }
+count_cut      = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT}}", bold = true }
+count_selected = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DARK}}", bold = true }
+border_symbol  = "│"
+border_style   = { fg = "#{{LINE}}" }
+
+[indicator]
+parent  = { fg = "#{{FG_BRIGHT}}", bg = "#{{CARD}}" }
+current = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}", bold = true }
+preview = { fg = "#{{FG_BRIGHT}}", bg = "#{{SURFACE}}" }
+padding = { open = "▐", close = "▌" }
+
+[tabs]
+active    = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DARK}}", bold = true }
+inactive  = { fg = "#{{MUTED}}", bg = "#{{SURFACE}}" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DARK}}", bold = true }
+normal_alt  = { fg = "#{{FG}}", bg = "#{{SURFACE2}}" }
+select_main = { fg = "#{{INK}}", bg = "#{{ACCENT_LIGHT}}", bold = true }
+select_alt  = { fg = "#{{ACCENT_LIGHT}}", bg = "#{{SURFACE2}}" }
+unset_main  = { fg = "#{{INK}}", bg = "#{{MUTED}}", bold = true }
+unset_alt   = { fg = "#{{MUTED}}", bg = "#{{SURFACE2}}" }
+
+[status]
+overall    = { fg = "#{{FG}}", bg = "#{{INK2}}" }
+sep_left   = { open = "", close = "" }
+sep_right  = { open = "", close = "" }
+perm_sep   = { fg = "#{{FAINT}}" }
+perm_type  = { fg = "#{{ACCENT}}" }
+perm_read  = { fg = "#{{FG_BRIGHT}}" }
+perm_write = { fg = "#{{ACCENT_LIGHT}}" }
+perm_exec  = { fg = "#{{ACCENT_MID}}" }
+progress_label  = { fg = "#{{FG_BRIGHT}}", bold = true }
+progress_normal = { fg = "#{{ACCENT}}", bg = "#{{SURFACE}}" }
+progress_error  = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEP}}" }
+
+[which]
+border          = { fg = "#{{ACCENT_DARK}}" }
+mask            = { bg = "#{{INK}}" }
+cand            = { fg = "#{{ACCENT}}", bold = true }
+rest            = { fg = "#{{DIM}}" }
+desc            = { fg = "#{{FG}}" }
+separator       = "  "
+separator_style = { fg = "#{{FAINT}}" }
+
+[confirm]
+border  = { fg = "#{{ACCENT_DARK}}" }
+title   = { fg = "#{{ACCENT}}", bold = true }
+btn_yes = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DARK}}", bold = true }
+btn_no  = { fg = "#{{MUTED}}" }
+
+[spot]
+border   = { fg = "#{{ACCENT_DARK}}" }
+title    = { fg = "#{{ACCENT}}", bold = true }
+tbl_col  = { fg = "#{{ACCENT}}" }
+tbl_cell = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}" }
+
+[notify]
+title_info  = { fg = "#{{FG_BRIGHT}}" }
+title_warn  = { fg = "#{{ACCENT_LIGHT}}" }
+title_error = { fg = "#{{ACCENT}}", bold = true }
+
+[pick]
+border   = { fg = "#{{ACCENT_DARK}}" }
+active   = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}", bold = true }
+inactive = { fg = "#{{MUTED}}" }
+
+[input]
+border   = { fg = "#{{ACCENT_DARK}}" }
+title    = { fg = "#{{ACCENT}}", bold = true }
+value    = { fg = "#{{FG_BRIGHT}}" }
+selected = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}" }
+
+[cmp]
+border   = { fg = "#{{ACCENT_DARK}}" }
+active   = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}", bold = true }
+inactive = { fg = "#{{MUTED}}" }
+
+[tasks]
+border  = { fg = "#{{ACCENT_DARK}}" }
+title   = { fg = "#{{ACCENT}}", bold = true }
+hovered = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}", bold = true }
+
+[help]
+border  = { fg = "#{{ACCENT_DARK}}" }
+chord   = { fg = "#{{ACCENT}}", bold = true }
+action  = { fg = "#{{FG}}" }
+hovered = { fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEPEST}}", bold = true }
+
+[filetype]
+rules = [
+	{ mime = "**/image/*",          fg = "#{{ACCENT_LIGHT}}" },
+	{ mime = "**/{audio,video}/*",  fg = "#{{ACCENT_MID}}" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#{{ACCENT_DARK}}", bold = true },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#{{FG_BRIGHT}}", underline = true },
+	{ mime = "vfs/{absent,stale}",  fg = "#{{FAINT}}" },
+	{ url = "*", is = "orphan", fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEP}}" },
+	{ url = "*", is = "exec",   fg = "#{{FG_BRIGHT}}", bold = true },
+	{ url = "*", is = "dummy",  fg = "#{{FG_BRIGHT}}", bg = "#{{ACCENT_DEEP}}" },
+	{ url = ".*",  fg = "#{{DIM}}" },
+	{ url = ".*/", fg = "#{{ACCENT_DARK}}" },
+	{ url = "*/",  fg = "#{{ACCENT}}", bold = true },
+	{ url = "*",   fg = "#{{FG}}" },
+]

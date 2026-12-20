@@ -42,6 +42,8 @@ FILES = [
     (H / '.config/gtk-4.0/gtk.css', 'hex'),
     (H / '.config/fastfetch/config.jsonc', 'hex'),
     (H / '.p10k.zsh', 'hex'),
+    (H / '.config/satty/config.toml', 'hex'),
+    (H / '.config/yazi/theme.toml', 'hex'),
     (OBS, 'hex'),
 ]
 IMAGES = [

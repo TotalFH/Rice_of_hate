@@ -356,11 +356,11 @@ binds {
   Mod+J hotkey-overlay-title="Switch rice theme" { spawn "/home/blxndxdas/.config/themes/theme-switch"; }
   Mod+E hotkey-overlay-title="Open nemo" { spawn "nemo"; }
   Mod+P hotkey-overlay-title="Run hyprpicker" { spawn "hyprpicker"; }
-  Mod+R hotkey-overlay-title="Run ranger" { spawn-sh "alacritty -e ranger"; }
+  Mod+R hotkey-overlay-title="Run yazi" { spawn-sh "alacritty -e yazi"; }
   Mod+N hotkey-overlay-title="Run ranger" { spawn-sh "alacritty -e nvim"; }
 
   //screen
-  Mod+Shift+S hotkey-overlay-title="flameshot" { spawn "flameshot-gui"; }
+  Mod+Shift+S hotkey-overlay-title="Screenshot: satty" { spawn-sh "g=$(slurp -d -b '#{{INK}}99' -c '#{{ACCENT}}ff' -B '#00000000' -w 2) && grim -g \"$g\" - | satty --filename -"; }
 
   //vpn control
   Mod+X hotkey-overlay-title="toggle vpn" { spawn-sh "/home/blxndxdas/documents/scripts/vpn-toggle.sh"; }
@@ -631,4 +631,10 @@ cursor {
 window-rule {
     match app-id="^rice-"
     default-column-width { proportion 0.5; }
+}
+
+// satty: редактор скриншотов — плавающим окном по центру
+window-rule {
+    match app-id="^com.gabm.satty$"
+    open-floating true
 }
