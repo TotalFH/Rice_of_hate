@@ -49,8 +49,8 @@
     },
 
     "niri/language": {
-      "format-en": "🇺🇸",
-      "format-ru": "🇷🇺",
+      "format-en": "  EN",
+      "format-ru": "  RU",
       "min-length": 5
     },
 
