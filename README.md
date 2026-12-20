@@ -124,3 +124,13 @@ None of this is reset by a reboot or by `pacman` (everything lives in `$HOME`). 
 - To add a theme, copy `aqua/palette.conf` and change the colors. Generate its GTK and icon themes with `~/.config/themes/tools/recolor-theme.py ~/.themes/SinCity ~/.themes/<Name> <Name> '#accent'`, and the same for `~/.icons/SinCity`.
 - Paths that belong to one machine are set at the top of `theme-switch`: the Obsidian vault and the LibreWolf profile.
 - The Obsidian theme lives in `obsidian/Sin City/`. Copy it to `<vault>/.obsidian/themes/`.
+
+### SDDM login screen (SilentSDDM)
+
+`sddm/silent/` holds a Sin City config and background for the [SilentSDDM](https://github.com/uiriansan/SilentSDDM) theme: a dark background with the glowing trefoil, a square red password field with `†` dots, and the clock and date on the lock screen.
+
+```sh
+sudo cp sddm/silent/backgrounds/sincity.png /usr/share/sddm/themes/silent/backgrounds/
+sudo cp sddm/silent/configs/sincity.conf /usr/share/sddm/themes/silent/configs/
+sudo sed -i 's|^ConfigFile=configs/default.conf|ConfigFile=configs/sincity.conf|' /usr/share/sddm/themes/silent/metadata.desktop
+```
