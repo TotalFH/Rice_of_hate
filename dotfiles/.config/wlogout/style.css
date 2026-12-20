@@ -35,15 +35,19 @@ button:focus, button:active, button:hover {
 }
 
 #lock {
-    background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+    background-image: url("/home/blxndxdas/.config/wlogout/icons/lock.png");
 }
 
-/* Красный трилистник adidas вместо штатной иконки выключения.
-   Фон и размер наследуются от общего правила button. */
 #shutdown {
     background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil.png");
+    background-size: 30%;
 }
 
 #reboot {
-    background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+    background-image: url("/home/blxndxdas/.config/wlogout/icons/reboot.png");
 }
+
+/* на белом hover — тёмные иконки */
+#lock:focus, #lock:hover, #lock:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/lock-dark.png"); }
+#shutdown:focus, #shutdown:hover, #shutdown:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil-dark.png"); }
+#reboot:focus, #reboot:hover, #reboot:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/reboot-dark.png"); }
