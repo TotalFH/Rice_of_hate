@@ -247,15 +247,16 @@
 # Gradient mode, only hex defined colors are supported,
 # background must also be defined in hex or remain commented out. 1 = on, 0 = off.
 # You can define as many as 8 different colors. They range from bottom to top of screen
-; gradient = 0
-; gradient_color_1 = '#59cc33'
-; gradient_color_2 = '#80cc33'
-; gradient_color_3 = '#a6cc33'
-; gradient_color_4 = '#cccc33'
-; gradient_color_5 = '#cca633'
-; gradient_color_6 = '#cc8033'
-; gradient_color_7 = '#cc5933'
-; gradient_color_8 = '#cc3333'
+# SIN CITY: кровь снизу -> красный -> лосось -> белый сверху
+gradient = 1
+gradient_color_1 = '#5a0c0e'
+gradient_color_2 = '#7e1113'
+gradient_color_3 = '#a21618'
+gradient_color_4 = '#c01d17'
+gradient_color_5 = '#d32317'
+gradient_color_6 = '#e0453a'
+gradient_color_7 = '#ea6557'
+gradient_color_8 = '#fbfafa'
 
 
 # Horizontal is only supported on noncurses output.

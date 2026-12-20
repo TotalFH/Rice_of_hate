@@ -517,7 +517,7 @@ binds {
   // The following binds move the focused window in and out of a column.
   // If the window is alone, they will consume it into the nearby column to the side.
   // If the window is already in a column, they will expel it out.
-  Mod+BracketLeft  { consume-or-expel-window-left; }
+  Mod+BracketLeft hotkey-overlay-title="Rice layout: fastfetch/btop/cava/term" { spawn "/home/blxndxdas/documents/scripts/rice-layout.sh"; }
   Mod+BracketRight { consume-or-expel-window-right; }
 
   // Consume one window from the right to the bottom of the focused column.
@@ -605,4 +605,29 @@ window-rule {
   open-focused true
   default-column-width { fixed 1100; }
   default-window-height { fixed 700; }
+}
+
+// fuzzel: такое же красное свечение, как у активного окна
+layer-rule {
+    match namespace="^launcher$"
+    geometry-corner-radius 10
+    shadow {
+        on
+        softness 18
+        spread 2
+        offset x=0 y=0
+        color "#d3231780"
+    }
+}
+
+// курсор: Bibata Modern Classic (~/.local/share/icons)
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+}
+
+// rice-layout.sh: окна раскладки — колонки по половине экрана
+window-rule {
+    match app-id="^rice-"
+    default-column-width { proportion 0.5; }
 }

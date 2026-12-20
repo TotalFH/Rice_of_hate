@@ -103,3 +103,13 @@ None of this is reset by a reboot or by `pacman` (everything lives in `$HOME`). 
 - **Waybar.** Renamed CSS classes would break the style of the affected module.
 - **Adwaita icons.** New folder or mimetype icons in an update stay blue until they are recolored in `~/.icons/SinCity`.
 - **Telegram.** An update may bring back its own tray icon.
+
+### Cursor, fetch and the rice layout
+
+- Cursor: [Bibata Modern Classic](https://github.com/ful1e5/Bibata_Cursor) (not vendored). Install it:
+  ```sh
+  curl -fsSL https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz | tar -xJ -C ~/.local/share/icons
+  gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic
+  ```
+  niri picks it up from its `cursor {}` block; `~/.icons/default/index.theme` covers X11/Qt apps.
+- `Mod+[` runs `scripts/rice-layout.sh`: a 2×2 grid on the first free workspace with fastfetch (trefoil logo), btop (`sincity` theme), cava (red gradient) and a shell. Press again to jump back to it. Copy the script to `~/documents/scripts/` or fix the path in `niri/config.kdl`.
