@@ -30,6 +30,8 @@
 window#waybar {
   background: @ink;
   border-bottom: 2px solid @blood;
+  /* лёгкое красное свечение над нижней линией (вниз за бар не выйдет — окно обрезает) */
+  box-shadow: inset 0 -6px 7px -5px rgba(211,35,23,0.3);
 }
 
 tooltip {
@@ -46,6 +48,7 @@ tooltip label {
 #workspaces button {
   background: transparent;
   border-bottom: 3px solid transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #workspaces button label {
@@ -54,18 +57,26 @@ tooltip label {
   font-family: "JetBrainsMono Nerd Font";
 }
 
+/* наведение: фон не меняется, только белая подсветка иконки */
 #workspaces button:hover {
-  background: @ink2;
-  border-bottom: 3px solid @blood;
+  background: transparent;
+  box-shadow: none;
+}
+#workspaces button:hover:not(.active) label {
+  color: @bone;
+  text-shadow: 0 0 4px rgba(251,250,250,0.9), 0 0 10px rgba(251,250,250,0.6);
 }
 
+/* активный — как часы: красный блок с красным glow, без подчёркивания */
 #workspaces button.active {
   background: @red;
-  border-bottom: 3px solid @bone;
+  border-bottom: 3px solid transparent;
+  box-shadow: 0 0 12px 1px rgba(211,35,23,0.75);
 }
 
 #workspaces button.active label {
   color: @ink;
+  text-shadow: 0 0 6px rgba(251,250,250,0.45);
 }
 
 #workspaces button.urgent {
@@ -87,11 +98,12 @@ tooltip label {
 /* VPN: горит красным, когда включён */
 #network.vpn {
   color: @red;
-  border-bottom: 3px solid @red;
+  transition: color 0.35s ease, opacity 0.35s ease, text-shadow 0.35s ease;
+  text-shadow: 0 0 3px #a21618, 0 0 8px rgba(162,22,24,0.8);
 }
 #network.vpn.disconnected {
   color: @ash;
-  border-bottom: 3px solid transparent;
+  text-shadow: none;
   opacity: 0.35;
 }
 
@@ -103,7 +115,10 @@ tooltip label {
 
 #pulseaudio.muted { color: @ash; }
 
-#battery.charging { color: @bone; border-bottom: 3px solid @bone; }
+#battery.charging, #battery.plugged {
+  color: @bone;
+  text-shadow: 0 0 2px rgba(251,250,250,0.6), 0 0 6px rgba(251,250,250,0.3);
+}
 #battery.warning:not(.charging) { color: @salmon; }
 #battery.critical:not(.charging) {
   color: @bone;
@@ -111,7 +126,11 @@ tooltip label {
 }
 
 #bluetooth { color: @ash; }
-#bluetooth.connected { color: @bone; }
+/* включён — синий с glow */
+#bluetooth.on, #bluetooth.connected, #bluetooth.discoverable, #bluetooth.discovering, #bluetooth.pairable {
+  color: #4da3ff;
+  text-shadow: 0 0 2px #1f6fff, 0 0 6px rgba(31,111,255,0.55);
+}
 
 /* ── Часы: красный блок, готический шрифт для цифр ── */
 #clock {
@@ -122,6 +141,8 @@ tooltip label {
   font-weight: 700;
   font-size: 18px;
   letter-spacing: 2px;
+  box-shadow: 0 0 12px 1px rgba(211,35,23,0.75);
+  text-shadow: 0 0 6px rgba(251,250,250,0.45);
 }
 
 #tray { padding: 0 12px; }
@@ -129,11 +150,12 @@ tooltip label {
 #custom-power {
   padding: 0 14px;
   color: @bone;
-  background: @ink;
+  background: transparent;   /* не перекрывает красную линию бара */
+  transition: text-shadow 0.2s ease;
 }
-#custom-power:hover {
-  color: @ink;
-  background: @bone;
+/* в waybar 0.16 :hover получает родитель (eventbox), а не сам label */
+*:hover > #custom-power {
+  text-shadow: 0 0 4px #d32317, 0 0 10px #d32317, 0 0 18px #a21618;
 }
 
 /* ── Контекстное меню трея (ПКМ) ───────────── */
@@ -174,11 +196,12 @@ menu check:checked, menu radio:checked {
   background-image: url("/home/blxndxdas/.config/waybar/icons/trefoil.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: auto 22px;
+  background-size: auto 29px;
 }
 #workspaces button:first-child label { color: transparent; }
 #workspaces button:first-child.active {
   background-color: @red;
   background-image: url("/home/blxndxdas/.config/waybar/icons/trefoil-active.png");
+  background-size: auto 22px;
 }
-#workspaces button:first-child:hover:not(.active) { background-color: @ink2; }
+#workspaces button:first-child:hover:not(.active) { background-color: transparent; }

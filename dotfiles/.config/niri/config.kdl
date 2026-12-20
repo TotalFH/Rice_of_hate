@@ -96,8 +96,14 @@ layout {
 
 
   // You can enable drop shadows for windows.
+  // SIN CITY glow: активное окно светится красным, неактивные — обычная тёмная тень
   shadow {
     on
+    softness 18
+    spread 2
+    offset x=0 y=0
+    color "#d3231780"
+    inactive-color "#00000070"
   }
 }
 
@@ -107,7 +113,8 @@ environment {
 }
 
 spawn-at-startup "hypridle"
-spawn-sh-at-startup "swaybg -i ~/images/adidas/adidaswall.png -m fill"
+// обои: waypaper восстанавливает последние выбранные; если его нет — старый swaybg
+spawn-sh-at-startup "command -v waypaper >/dev/null && waypaper --restore || swaybg -i ~/images/adidas/adidaswall.png -m fill"
 spawn-at-startup "xwayland-satellite"
 spawn-sh-at-startup "waybar"
 spawn-sh-at-startup "mcontrolcenter"
@@ -589,4 +596,13 @@ binds {
   // Powers off the monitors. To turn them back on, do any input like
   // moving the mouse or pressing any other key.
   Mod+Shift+P { power-off-monitors; }
+}
+
+// waypaper: плавающее окно по центру экрана
+window-rule {
+  match app-id="^waypaper$"
+  open-floating true
+  open-focused true
+  default-column-width { fixed 1100; }
+  default-window-height { fixed 700; }
 }

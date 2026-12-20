@@ -23,7 +23,7 @@ button {
 	border-width: 2px;
 	background-repeat: no-repeat;
 	background-position: center;
-	background-size: 20%;
+	background-size: 25%;
     opacity: 0.85;
 }
 
@@ -40,7 +40,7 @@ button:focus, button:active, button:hover {
 
 #shutdown {
     background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil.png");
-    background-size: 30%;
+    background-size: 37.5%;
 }
 
 #reboot {
@@ -51,3 +51,7 @@ button:focus, button:active, button:hover {
 #lock:focus, #lock:hover, #lock:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/lock-dark.png"); }
 #shutdown:focus, #shutdown:hover, #shutdown:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil-dark.png"); }
 #reboot:focus, #reboot:hover, #reboot:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/reboot-dark.png"); }
+
+/* свечение текста, как у часов hyprlock */
+button { text-shadow: 0 0 4px #a21618, 0 0 10px #a21618, 0 0 18px rgba(162,22,24,0.7); }
+button:focus, button:hover, button:active { text-shadow: none; }
