@@ -6,7 +6,8 @@
     "layer": "top",
 
     "modules-left": [
-      "niri/workspaces"
+      "niri/workspaces",
+      "custom/cava"
     ],
 
     "modules-right": [
@@ -178,6 +179,13 @@
         "org.telegram.desktop": "/home/blxndxdas/.config/waybar/icons/telegram.svg",
         "telegram-desktop": "/home/blxndxdas/.config/waybar/icons/telegram.svg"
       }
+    },
+
+    "custom/cava": {
+      "exec": "~/.config/waybar/scripts/cava.sh",
+      "format": "{}",
+      "tooltip": false,
+      "escape": true
     },
 
     "custom/power": {

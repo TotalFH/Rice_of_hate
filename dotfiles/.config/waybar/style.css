@@ -205,3 +205,12 @@ menu check:checked, menu radio:checked {
   background-size: auto 22px;
 }
 #workspaces button:first-child:hover:not(.active) { background-color: transparent; }
+
+/* cava: мини-эквалайзер, пока играет звук (пусто в тишине — модуль прячется) */
+#custom-cava {
+  color: @red;
+  padding: 0 10px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 3px @blood, 0 0 7px alpha(@red, 0.55);
+}
