@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Aqua
+Comment=A color scheme focusing on a black, white, and red color palette, along with good contrast and legibility. The white colors aren't too bright, either, being closer to a lighter shade of gray.
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+Name=Aqua
+GtkTheme=Aqua
+IconTheme=Eonyze
+MetacityTheme=Eonyze

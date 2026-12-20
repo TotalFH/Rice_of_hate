@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Переключатель тем райса.
+
+  theme-switch                 меню в fuzzel (Mod+J)
+  theme-switch NAME            применить тему (sincity, aqua, …)
+  theme-switch --list          список тем
+  theme-switch --current       активная тема
+
+Как устроено:
+  ~/.config/themes/<name>/palette.conf   палитра (роли цветов одинаковые у всех тем)
+  ~/.config/themes/templates/            шаблоны: конфиги с {{КЛЮЧ}} вместо цветов
+                                         + исходные картинки Sin City
+  ~/.config/themes/current               имя активной темы
+
+Шаблоны сделаны из живых конфигов. Если ты правишь живой конфиг руками,
+при следующем переключении правка сама переносится в шаблон (по хэшу).
+Цвета, которых нет в палитре, но которые «тёплые» (красноватые), сдвигаются
+по тону на ту же величину, что и акцент. Нейтральные/синие — не трогаются.
+"""
+import colorsys, hashlib, json, os, re, shutil, subprocess, sys
+from pathlib import Path
+
+H = Path.home()
+TH = H / '.config/themes'
+TPL = TH / 'templates'
+STATE = TH / 'state.json'
+CUR = TH / 'current'
+BASE = 'sincity'            # тема, из которой сделаны шаблоны и картинки
+
+# файлы с цветами: (путь, режим поиска цветов)
+#   hex  — #rrggbb[aa] и rgb(a)(r, g, b, …)
+#   bare — плюс «голые» rrggbb[aa] (hyprlock rgb(d32317), fuzzel d32317ff)
+OBS = H / 'Obsidian Vault/mfnotions/.obsidian/themes/Sin City/theme.css'
+FILES = [
+    (H / '.config/waybar/style.css', 'hex'),
+    (H / '.config/niri/config.kdl', 'hex'),
+    (H / '.config/fuzzel/fuzzel.ini', 'bare'),
+    (H / '.config/cava/config', 'hex'),
+    (H / '.config/btop/themes/sincity.theme', 'hex'),
+    (H / '.config/hypr/hyprlock.conf', 'bare'),
+    (H / '.config/wlogout/style.css', 'hex'),
+    (H / '.config/gtk-4.0/gtk.css', 'hex'),
+    (H / '.config/fastfetch/config.jsonc', 'hex'),
+    (H / '.p10k.zsh', 'hex'),
+    (OBS, 'hex'),
+]
+IMAGES = [
+    H / '.config/waybar/icons/trefoil.png',
+    H / '.config/waybar/icons/trefoil-active.png',
+    H / '.config/wlogout/icons/trefoil.png',
+    H / '.config/wlogout/icons/lock.png',
+    H / '.config/wlogout/icons/reboot.png',
+    H / '.config/librewolf/librewolf/t6l2slp9.default-default/chrome/header-adidas.png',
+]
+ALACRITTY = H / '.config/alacritty/themes/current.toml'
+
+
+# ───────────────────────── палитры ─────────────────────────
+def load_palette(name):
+    p = {}
+    for line in open(TH / name / 'palette.conf', encoding='utf-8'):
+        line = line.split(' #', 1)[0] if not line.lstrip().startswith('#') else ''
+        for k, v in re.findall(r'([A-Z_0-9]+)=("[^"]*"|\S*)', line):
+            p[k] = v.strip('"')
+    return p
+
+def themes():
+    return sorted(d.name for d in TH.iterdir() if (d / 'palette.conf').exists())
+
+def hex2rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+def hue(h): return colorsys.rgb_to_hls(*(c / 255 for c in hex2rgb(h)))[0]
+
+def role_colors(p):
+    """ключ → #hex для ролей (без ANSI: у них свой генератор)."""
+    return {k: v.lower() for k, v in p.items()
+            if re.fullmatch(r'#[0-9a-fA-F]{6}', v or '') and not k.startswith('ANSI_')}
+
+
+# ───────────────────────── сдвиг тона ─────────────────────────
+def warm(h, s): return s > 0.04 and (h >= 0.85 or h <= 0.1)
+
+def shift_rgb(r, g, b, d, reverse=False):
+    """сдвиг тона тёплых цветов на d. reverse: цвет считается «бывшим тёплым»,
+    если после сдвига он станет тёплым (для обратного превращения в шаблон)."""
+    if not d: return r, g, b
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if not (warm((h + d) % 1, s) if reverse else warm(h, s)): return r, g, b
+    return tuple(round(c * 255) for c in colorsys.hls_to_rgb((h + d) % 1, l, s))
+
+
+# ───────────────────────── шаблоны ─────────────────────────
+def pats(mode):
+    ps = [r'#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?(?![0-9a-fA-F])']
+    if mode == 'bare':
+        ps.append(r'(?<![0-9a-zA-Z#_])([0-9a-fA-F]{6})([0-9a-fA-F]{2})?(?![0-9a-zA-Z_])')
+    return [re.compile(p) for p in ps]
+
+RGB = re.compile(r'(rgba?\(\s*)(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})')
+
+def tokenize(text, mode, pal, delta):
+    """живой файл → шаблон. Цвета палитры → {{KEY}}, тёплые прочие → сдвиг назад."""
+    rev = {}
+    for k, v in role_colors(pal).items():
+        rev.setdefault(v[1:], k)          # первый ключ выигрывает
+    def hexrep(m, hashed):
+        c, a = m.group(1).lower(), m.group(2) or ''
+        if c in rev:
+            return ('#' if hashed else '') + '{{' + rev[c] + '}}' + a
+        r, g, b = shift_rgb(*hex2rgb(c), -delta, True)
+        if (r, g, b) == hex2rgb(c): return m.group(0)
+        return ('#' if hashed else '') + '%02x%02x%02x' % (r, g, b) + a
+    ps = pats(mode)
+    # защищаем то, что уже стало {{...}}, от второго прохода
+    text = ps[0].sub(lambda m: hexrep(m, True), text)
+    if len(ps) > 1:
+        parts = re.split(r'(\{\{[A-Z_0-9]+\}\})', text)
+        parts = [x if x.startswith('{{') else ps[1].sub(lambda m: hexrep(m, False), x) for x in parts]
+        text = ''.join(parts)
+    def rgbrep(m):
+        c = '%02x%02x%02x' % tuple(int(m.group(i)) for i in (2, 3, 4))
+        sp = ', ' if ', ' in m.group(0) else ','
+        if c in rev:
+            return m.group(1) + '{{' + rev[c] + '_RGB' + ('_SP' if sp == ', ' else '') + '}}'
+        r, g, b = shift_rgb(*hex2rgb(c), -delta, True)
+        return f'{m.group(1)}{r}{sp}{g}{sp}{b}'
+    return RGB.sub(rgbrep, text)
+
+def render(tpl, mode, pal, delta):
+    roles = role_colors(pal)
+    def key(m):
+        k = m.group(1)
+        sp = k.endswith('_RGB_SP')
+        if k.endswith('_RGB') or sp:
+            base = k[:-7] if sp else k[:-4]
+            return (', ' if sp else ',').join(map(str, hex2rgb(roles[base])))
+        return roles[k][1:]
+    out = re.sub(r'\{\{([A-Z_0-9]+)\}\}', key, tpl)
+    if delta:   # тёплые цвета вне палитры
+        def hexrep(m):
+            pre = m.group(0)[0] if m.group(0)[0] == '#' else ''
+            r, g, b = shift_rgb(*hex2rgb(m.group(1)), delta)
+            if (r, g, b) == hex2rgb(m.group(1)): return m.group(0)
+            return pre + '%02x%02x%02x' % (r, g, b) + (m.group(2) or '')
+        protect = set(v[1:] for v in roles.values())
+        for p in pats(mode):
+            out = p.sub(lambda m: m.group(0) if m.group(1).lower() in protect else hexrep(m), out)
+        def rgbrep(m):
+            c = '%02x%02x%02x' % tuple(int(m.group(i)) for i in (2, 3, 4))
+            if c in protect: return m.group(0)
+            sp = ', ' if ', ' in m.group(0) else ','
+            r, g, b = shift_rgb(*hex2rgb(c), delta)
+            return f'{m.group(1)}{r}{sp}{g}{sp}{b}'
+        out = RGB.sub(rgbrep, out)
+    return out
+
+
+# ───────────────────────── картинки ─────────────────────────
+def shift_image(src, dst, d):
+    import numpy as np
+    from PIL import Image
+    im = Image.open(src).convert('RGBA')
+    a = np.asarray(im).astype(np.float32) / 255
+    rgb = a[..., :3]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    l = (mx + mn) / 2
+    c = mx - mn
+    s = np.where(c == 0, 0, c / (1 - np.abs(2 * l - 1) + 1e-9))
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    h = np.zeros_like(l)
+    nz = c > 0
+    h = np.where(nz & (mx == r), ((g - b) / (c + 1e-9)) % 6, h)
+    h = np.where(nz & (mx == g), (b - r) / (c + 1e-9) + 2, h)
+    h = np.where(nz & (mx == b), (r - g) / (c + 1e-9) + 4, h)
+    h = h / 6
+    w = (s > 0.04) & ((h >= 0.85) | (h <= 0.1))
+    h2 = np.where(w, (h + d) % 1, h)
+    # hls → rgb
+    C = (1 - np.abs(2 * l - 1)) * s
+    X = C * (1 - np.abs((h2 * 6) % 2 - 1))
+    m = l - C / 2
+    i = (h2 * 6).astype(int) % 6
+    z = np.zeros_like(C)
+    R = np.choose(i, [C, X, z, z, X, C]); G = np.choose(i, [X, C, C, X, z, z]); B = np.choose(i, [z, z, X, C, C, X])
+    out = np.stack([R + m, G + m, B + m], -1)
+    out = np.where(w[..., None], out, rgb)
+    res = np.concatenate([out, a[..., 3:]], -1)
+    Image.fromarray((res.clip(0, 1) * 255 + 0.5).astype('uint8'), 'RGBA').save(dst)
+
+
+# ───────────────────────── состояние ─────────────────────────
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else ''
+def tpl_path(p): return TPL / str(p.relative_to(H)).lstrip('.').replace('/', '__')
+
+def current():
+    return CUR.read_text().strip() if CUR.exists() else BASE
+
+def deltas(pal, base):
+    return (hue(pal['ACCENT']) - hue(base['ACCENT'])) % 1
+
+
+def init_templates():
+    """первый запуск: шаблоны из живых конфигов (должна быть активна sincity)."""
+    TPL.mkdir(parents=True, exist_ok=True)
+    (TPL / 'img').mkdir(exist_ok=True)
+    base = load_palette(BASE)
+    st = {}
+    for p, mode in FILES:
+        if not p.exists(): continue
+        t = tpl_path(p)
+        if not t.exists():
+            t.write_text(tokenize(p.read_text(), mode, base, 0))
+        st[str(p)] = sha(p)
+    for p in IMAGES:
+        t = TPL / 'img' / str(p.relative_to(H)).replace('/', '__')
+        if p.exists() and not t.exists(): shutil.copy2(p, t)
+    STATE.write_text(json.dumps(st, indent=1))
+
+
+def apply(name):
+    if name not in themes(): sys.exit(f'нет темы {name}; есть: {", ".join(themes())}')
+    if not TPL.exists(): init_templates()
+    base = load_palette(BASE)
+    old = load_palette(current())
+    pal = load_palette(name)
+    st = json.loads(STATE.read_text()) if STATE.exists() else {}
+    d_old, d_new = deltas(old, base), deltas(pal, base)
+
+    for p, mode in FILES:
+        if not p.exists(): continue
+        t = tpl_path(p)
+        # живой файл правили руками → забираем правку в шаблон
+        if not t.exists() or st.get(str(p)) != sha(p):
+            t.write_text(tokenize(p.read_text(), mode, old, d_old))
+            print(f'  шаблон обновлён из живого файла: {p.name}')
+        p.write_text(render(t.read_text(), mode, pal, d_new))
+        st[str(p)] = sha(p)
+    STATE.write_text(json.dumps(st, indent=1))
+
+    for p in IMAGES:
+        t = TPL / 'img' / str(p.relative_to(H)).replace('/', '__')
+        if not t.exists(): continue
+        if d_new: shift_image(t, p, d_new)
+        else: shutil.copy2(t, p)
+
+    # alacritty: свой файл из ANSI-цветов
+    ALACRITTY.write_text(f'''# сгенерировано theme-switch: {pal['NAME']}
+[colors.primary]
+background = "{pal['BG']}"
+foreground = "{pal['FG']}"
+[colors.cursor]
+cursor = "{pal['ACCENT']}"
+text   = "{pal['BG']}"
+[colors.selection]
+background = "{pal['ACCENT_DARK']}"
+foreground = "{pal['FG_BRIGHT']}"
+[colors.normal]
+''' + ''.join(f'{c} = "{pal["ANSI_" + c.upper()]}"\n' for c in
+              ('black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'))
+      + '[colors.bright]\n' + ''.join(f'{c} = "{pal["ANSI_BRIGHT_" + c.upper()]}"\n' for c in
+              ('black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white')))
+
+    # GTK / иконки
+    run = lambda *a: subprocess.run(a, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    run('gsettings', 'set', 'org.gnome.desktop.interface', 'gtk-theme', pal['GTK_THEME'])
+    run('gsettings', 'set', 'org.gnome.desktop.interface', 'icon-theme', pal['ICON_THEME'])
+    ini = H / '.config/gtk-3.0/settings.ini'
+    if ini.exists():
+        s = re.sub(r'(?m)^gtk-theme-name=.*', 'gtk-theme-name=' + pal['GTK_THEME'], ini.read_text())
+        s = re.sub(r'(?m)^gtk-icon-theme-name=.*', 'gtk-icon-theme-name=' + pal['ICON_THEME'], s)
+        ini.write_text(s)
+
+    CUR.write_text(name + '\n')
+
+    # перезагрузки
+    run('pkill', '-USR2', '-x', 'waybar')
+    run('pkill', '-USR1', '-x', 'cava')
+    print(f'тема: {pal["NAME"]}')
+
+
+def menu():
+    names = {load_palette(n)['NAME']: n for n in themes()}
+    cur = load_palette(current())['NAME']
+    lines = [f'● {k}' if k == cur else f'   {k}' for k in names]
+    r = subprocess.run(['fuzzel', '--dmenu', '--prompt', 'тема > ', '--lines', str(len(lines))],
+                       input='\n'.join(lines), text=True, capture_output=True)
+    pick = r.stdout.strip().lstrip('● ').strip()
+    if pick in names: apply(names[pick])
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a: menu()
+    elif a[0] == '--list': print('\n'.join(themes()))
+    elif a[0] == '--current': print(current())
+    elif a[0] == '--init': init_templates()
+    else: apply(a[0])

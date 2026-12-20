@@ -113,3 +113,14 @@ None of this is reset by a reboot or by `pacman` (everything lives in `$HOME`). 
   ```
   niri picks it up from its `cursor {}` block; `~/.icons/default/index.theme` covers X11/Qt apps.
 - `Mod+[` runs `scripts/rice-layout.sh`: a 2×2 grid on the first free workspace with fastfetch (trefoil logo), btop (`sincity` theme), cava (red gradient) and a shell. Press again to jump back to it. Copy the script to `~/documents/scripts/` or fix the path in `niri/config.kdl`.
+
+### Theme switcher (Sin City ⇄ Aqua)
+
+`Mod+J` opens a fuzzel menu with the themes; `~/.config/themes/theme-switch <name>` does the same from a shell.
+
+- `~/.config/themes/<name>/palette.conf` holds one palette per theme (same color roles in every theme).
+- `~/.config/themes/templates/` contains the configs with `{{ROLE}}` placeholders, plus the original Sin City images. The switcher renders waybar, niri, fuzzel, alacritty, cava, btop, hyprlock, wlogout, GTK4, fastfetch, p10k, the Obsidian theme and the PNG icons, then switches the GTK and icon theme (`SinCity` / `Aqua`) and reloads waybar and cava.
+- Edits to a live config are folded back into its template on the next switch, so you can keep editing configs normally.
+- To add a theme, copy `aqua/palette.conf` and change the colors. Generate its GTK and icon themes with `~/.config/themes/tools/recolor-theme.py ~/.themes/SinCity ~/.themes/<Name> <Name> '#accent'`, and the same for `~/.icons/SinCity`.
+- Paths that belong to one machine are set at the top of `theme-switch`: the Obsidian vault and the LibreWolf profile.
+- The Obsidian theme lives in `obsidian/Sin City/`. Copy it to `<vault>/.obsidian/themes/`.

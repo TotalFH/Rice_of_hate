@@ -1,0 +1,137 @@
+/* ─────────────────────────────────────────────
+   SIN CITY / adidas archive — тема Obsidian
+   та же палитра, что waybar / alacritty / GTK
+   ───────────────────────────────────────────── */
+
+.theme-dark {
+  /* палитра */
+  --sc-ink:    #090607;
+  --sc-ink2:   #120d0e;
+  --sc-bg:     #151011;
+  --sc-bg2:    #1f1a1b;
+  --sc-bg3:    #2b2425;
+  --sc-line:   #2a1d1f;
+  --sc-blood:  #a21618;
+  --sc-red:    #d32317;
+  --sc-salmon: #ea6557;
+  --sc-bone:   #fbfafa;
+  --sc-text:   #e8e4e5;
+  --sc-ash:    #a59ea1;
+  --sc-dim:    #6e6567;
+
+  /* фоны */
+  --background-primary:            var(--sc-bg);
+  --background-primary-alt:        var(--sc-ink2);
+  --background-secondary:          var(--sc-ink);
+  --background-secondary-alt:      var(--sc-ink2);
+  --background-modifier-border:    var(--sc-line);
+  --background-modifier-border-hover: var(--sc-blood);
+  --background-modifier-border-focus: var(--sc-red);
+  --background-modifier-hover:     rgba(162, 22, 24, 0.14);
+  --background-modifier-active-hover: rgba(162, 22, 24, 0.22);
+  --background-modifier-form-field: var(--sc-ink2);
+  --background-modifier-error:     var(--sc-red);
+  --background-modifier-success:   var(--sc-bone);
+  --titlebar-background:           var(--sc-ink);
+  --titlebar-background-focused:   var(--sc-ink);
+  --ribbon-background:             var(--sc-ink);
+  --tab-container-background:      var(--sc-ink);
+  --status-bar-background:         var(--sc-ink);
+  --modal-background:              var(--sc-bg);
+  --code-background:               var(--sc-ink2);
+
+  /* текст */
+  --text-normal:       var(--sc-text);
+  --text-muted:        var(--sc-ash);
+  --text-faint:        var(--sc-dim);
+  --text-on-accent:    var(--sc-bone);
+  --text-accent:       var(--sc-salmon);
+  --text-accent-hover: var(--sc-red);
+  --text-error:        var(--sc-salmon);
+  --text-success:      var(--sc-bone);
+  --text-selection:    rgba(162, 22, 24, 0.55);
+  --text-highlight-bg: rgba(211, 35, 23, 0.30);
+  --caret-color:       var(--sc-red);
+
+  /* акцент */
+  --color-accent:       var(--sc-red);
+  --color-accent-1:     var(--sc-salmon);
+  --color-accent-2:     var(--sc-blood);
+  --interactive-accent: var(--sc-blood);
+  --interactive-accent-hover: var(--sc-red);
+  --interactive-normal: var(--sc-bg2);
+  --interactive-hover:  var(--sc-bg3);
+  --checkbox-color:     var(--sc-red);
+  --checkbox-color-hover: var(--sc-salmon);
+  --checkbox-border-color: var(--sc-ash);
+
+  /* ссылки, теги */
+  --link-color:              var(--sc-salmon);
+  --link-color-hover:        var(--sc-red);
+  --link-unresolved-color:   var(--sc-ash);
+  --link-unresolved-decoration-color: var(--sc-blood);
+  --link-external-color:     var(--sc-salmon);
+  --tag-color:               var(--sc-bone);
+  --tag-background:          rgba(162, 22, 24, 0.35);
+  --tag-background-hover:    rgba(211, 35, 23, 0.55);
+  --tag-border-color:        transparent;
+
+  /* заголовки */
+  --h1-color: var(--sc-bone);
+  --h2-color: var(--sc-red);
+  --h3-color: var(--sc-salmon);
+  --h4-color: var(--sc-text);
+  --h5-color: var(--sc-ash);
+  --h6-color: var(--sc-ash);
+  --h1-weight: 800;
+  --h2-weight: 700;
+
+  /* прочее */
+  --blockquote-border-color: var(--sc-red);
+  --blockquote-background-color: rgba(162, 22, 24, 0.07);
+  --hr-color:                var(--sc-blood);
+  --code-normal:             var(--sc-text);
+  --code-comment:            var(--sc-dim);
+  --code-keyword:            var(--sc-red);
+  --code-function:           var(--sc-bone);
+  --code-string:             var(--sc-salmon);
+  --code-value:              #e0453a;
+  --code-property:           var(--sc-ash);
+  --code-operator:           var(--sc-ash);
+  --code-punctuation:        var(--sc-dim);
+  --code-tag:                var(--sc-red);
+  --code-important:          var(--sc-red);
+  --scrollbar-thumb-bg:      var(--sc-bg3);
+  --scrollbar-active-thumb-bg: var(--sc-blood);
+  --nav-item-background-active: rgba(162, 22, 24, 0.30);
+  --nav-item-color-active:   var(--sc-bone);
+  --graph-node:              var(--sc-ash);
+  --graph-node-focused:      var(--sc-red);
+  --graph-node-tag:          var(--sc-salmon);
+  --graph-line:              var(--sc-line);
+  --divider-color:           var(--sc-line);
+  --divider-color-hover:     var(--sc-blood);
+}
+
+/* H1 со свечением, как часы в hyprlock */
+.theme-dark .markdown-rendered h1,
+.theme-dark .HyperMD-header-1 {
+  text-shadow: 0 0 6px rgba(211, 35, 23, 0.55), 0 0 16px rgba(162, 22, 24, 0.35);
+  letter-spacing: 0.5px;
+}
+
+/* активная вкладка — красная линия снизу, как в waybar */
+.theme-dark .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 var(--sc-red);
+}
+
+/* активный файл в дереве */
+.theme-dark .nav-file-title.is-active {
+  box-shadow: inset 2px 0 0 var(--sc-red);
+}
+
+/* выделенный текст в редакторе */
+.theme-dark ::selection { background: rgba(162, 22, 24, 0.55); }
+
+/* статус-бар с кровавой линией сверху */
+.theme-dark .status-bar { border-top: 1px solid var(--sc-blood); }

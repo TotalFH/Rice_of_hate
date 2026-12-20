@@ -1,0 +1,57 @@
+
+* {
+	/* box-shadow: none; */
+}
+
+window {
+	/* TODO: Add background image correctly */
+	background-image: url("/home/blxndxdas/images/adidas/adik.jpg");
+	/* background-color: rgb(232, 232, 232); */
+	background-position: center;
+	background-size: 100%;
+}
+
+button {
+    border-radius: 50px;
+	margin: 80px;
+	padding: 30px;
+    /* border-color: rgb(255, 255, 255); */
+	text-decoration-color: #FFFFFF;
+    color: #FFFFFF;
+	background-color: #292d36;
+	border-style: solid;
+	border-width: 2px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 25%;
+    opacity: 0.85;
+}
+
+button:focus, button:active, button:hover {
+	background-color: #FFFFFF;
+	outline-style: none;
+	color: #000000;
+	/* border-width: 5px; */
+}
+
+#lock {
+    background-image: url("/home/blxndxdas/.config/wlogout/icons/lock.png");
+}
+
+#shutdown {
+    background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil.png");
+    background-size: 37.5%;
+}
+
+#reboot {
+    background-image: url("/home/blxndxdas/.config/wlogout/icons/reboot.png");
+}
+
+/* на белом hover — тёмные иконки */
+#lock:focus, #lock:hover, #lock:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/lock-dark.png"); }
+#shutdown:focus, #shutdown:hover, #shutdown:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/trefoil-dark.png"); }
+#reboot:focus, #reboot:hover, #reboot:active { background-image: url("/home/blxndxdas/.config/wlogout/icons/reboot-dark.png"); }
+
+/* свечение текста, как у часов hyprlock */
+button { text-shadow: 0 0 4px #{{ACCENT_DARK}}, 0 0 10px #{{ACCENT_DARK}}, 0 0 18px rgba({{ACCENT_DARK_RGB}},0.7); }
+button:focus, button:hover, button:active { text-shadow: none; }
