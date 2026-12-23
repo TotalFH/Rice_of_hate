@@ -1,5 +1,5 @@
 #!/bin/sh
-# мини-эквалайзер cava для waybar: печатает строку ▁▂▃▄▅▆▇█, пусто — когда тишина
+# мини-эквалайзер cava для waybar: печатает строку ▁▂▃▄▅▆▇█ (в тишине — пусто, модуль прячется)
 conf=$(mktemp /tmp/waybar-cava.XXXXXX)
 fifo="$conf.fifo"; mkfifo "$fifo"
 cat > "$conf" <<CONF
@@ -24,8 +24,12 @@ cava -p "$conf" > "$fifo" &
 cpid=$!
 trap 'kill $cpid 2>/dev/null; rm -f "$conf" "$fifo"; exit 0' EXIT INT TERM HUP
 sed -u '
+  s/\x1b\][^\x07]*\x07//g
+  s/\x1b\[[0-9;?]*[a-zA-Z]//g
+  s/[^0-9;]//g
   s/;$//
-  /^\(0;\)*0$/ { s/.*//; b }
+  /^$/ d
+  /^[0;]*$/ { s/.*//; b }
   s/;//g
   y/01234567/▁▂▃▄▅▆▇█/
 ' < "$fifo"

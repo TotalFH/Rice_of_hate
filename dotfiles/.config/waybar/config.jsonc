@@ -18,6 +18,7 @@
       "temperature",
       "cpu",
       "memory",
+      "disk",
 //      "custom/weather",
       "pulseaudio",
       "battery",
@@ -106,6 +107,13 @@
      "memory": {
         "interval": 1,
         "format": " 󰆼 {}%  "
+     },
+
+     "disk": {
+        "interval": 30,
+        "path": "/",
+        "format": " 󰋊 {percentage_used}% ",
+        "tooltip-format": "{used} занято из {total} ({percentage_used}%)\nсвободно: {free}"
      },
 
     "custom/weather": {

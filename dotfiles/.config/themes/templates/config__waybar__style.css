@@ -84,7 +84,7 @@ tooltip label {
 }
 
 /* ── Модули ─────────────────────────────────── */
-#language, #network, #temperature, #cpu, #memory,
+#language, #network, #temperature, #cpu, #memory, #disk,
 #pulseaudio, #battery, #bluetooth, #tray, #custom-weather {
   padding: 0 14px;
   color: @bone;
@@ -204,7 +204,15 @@ menu check:checked, menu radio:checked {
   background-image: url("/home/blxndxdas/.config/waybar/icons/trefoil-active.png");
   background-size: auto 22px;
 }
-#workspaces button:first-child:hover:not(.active) { background-color: transparent; }
+#workspaces button:first-child:hover:not(.active) {
+  background-color: transparent;
+  background-image: url("/home/blxndxdas/.config/waybar/icons/trefoil-hover.png");
+}
+/* значок Artix под семечкой не показывать даже при наведении */
+#workspaces button:first-child:hover label {
+  color: transparent;
+  text-shadow: none;
+}
 
 /* cava: мини-эквалайзер, пока играет звук (пусто в тишине — модуль прячется) */
 #custom-cava {
